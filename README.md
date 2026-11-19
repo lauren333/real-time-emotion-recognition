@@ -1,4 +1,5 @@
 # Real-Time Facial Expression Recognition
+CNN OPTIMIZATION ONGOING
 <ul>
   <li>Real-time webcam demo for face detection &amp; emotion classification.</li>
   <li>Trained PyTorch CNNs: <strong>81.91% RAF-DB</strong> &amp; <strong>70.87% AffectNet</strong> accuracy.</li>
