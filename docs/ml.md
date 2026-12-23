@@ -15,6 +15,7 @@
 5. [Pivot: From Static Images to Video](#5-pivot-from-static-images-to-video)
 6. [Model 2: CNN + GRU](#6-model-2-cnn--gru)
 7. [Return to Model 1: Expanded Dataset](#7-return-to-model-1-expanded-dataset)
+8. [Where I'm Currently At](#8-where-im-currently-at)
 ---
 
 # 1. Project Overview
@@ -743,6 +744,8 @@ validation accuracy fluctuated between roughly 71% and 74% in the final epochs,
 so the selected checkpoint is partly subject to chance.
 
 ## 7.6 Experiment 10: AdamW + Cosine Annealing
+`emotion_cnn_raf_affectnet_AdamW_cosine.pth`
+
 **Objective:** Investigate whether changing the optimizer to AdamW and introducing cosine annealing improved the CNN's generalisation compared with the Adam baseline
 
 | Metric                  | Adam Baseline | AdamW + Cosine | Change |
@@ -781,6 +784,7 @@ The individual tests suggest that **cosine annealing contributed more to the imp
 
 
 ### Experiment: Oversampling (WeightedRandomSampler)
+`emotion_cnn_raf_affectnet_WeightedRandomSampler.pth`
 
 **Change:** Added a WeightedRandomSampler to train_loader, weighting each image inversely to its class frequency in the training pool, so minority classes (Fear, Disgust, Anger) are drawn more often per epoch, each time with fresh augmentation. Built on top of the AdamW + cosine annealing + clean validation split configuration.
 
@@ -831,3 +835,37 @@ The individual tests suggest that **cosine annealing contributed more to the imp
 - Fear's gain was concentrated in AffectNet (+5.90); the RAF-DB change (−1.35).
 - The cost fell almost entirely on Happiness (−4.47 RAF-DB, −6.27 AffectNet), which remains strong overall (86.81% combined). 
 - Macro recall improved (72.4% → 73.55%), indicating better-balanced performance despite the small drop in raw accuracy (−0.50).
+
+**Findings:** 
+| Run | Trained on | Val % | RAF test % | AffectNet test % | Combined test % |
+|---|---|---:|---:|---:|---:|
+| Baseline CNN | RAF | - | 70.93 | - | - |
+| + Augmentation | RAF | - | 74.71 | - | - |
+| + Dropout 0.5 | RAF | - | 74.38 | - | - |
+| + Dropout 0.3 | RAF | - | 75.46 | - | - |
+| Soft class weights | RAF | - | 69.82 | - | - |
+| 4 conv layers | RAF | - | 77.61 | - | - |
+| 4 conv re-run | RAF | - | 77.18 | 24.74 | 54.22 |
+| Adam, 50 epochs | RAF+Affect | 70.44 | 79.30 | 67.85 | 74.29 |
+| Weighted loss + smoothing | RAF+Affect | - | - | - | 73.32 |
+| 80 epochs | RAF+Affect | 71.98 | 81.29 | 70.41 | 76.53 |
+| Adam, clean val | RAF+Affect | 73.62 | - | - | 74.51 |
+| AdamW only | RAF+Affect | 72.82 | - | - | 74.78 |
+| Cosine only | RAF+Affect | 75.70 | - | - | 76.07 |
+| **AdamW + cosine** | RAF+Affect | **76.29** | **81.91** | 70.87 | **77.08** |
+| + Oversampling | RAF+Affect | 75.92 | 80.25 | **71.87** | 76.58 |
+
+# 8. Where I'm Currently At
+**Current model:** `emotion_cnn_raf_affectnet_AdamW_cosine.pth` (used in the live app)
+ 
+| Validation | RAF-DB test | AffectNet test | Combined test |
+| ---------: | ----------: | -------------: | ------------: |
+| 76.29% | 81.91% | 70.87% | 77.08% |
+
+The model performs better on RAF-DB than AffectNet, suggesting that generalisation remains more challenging on the more varied, in-the-wild images.
+
+**Key findings:**
+- Combining RAF-DB and AffectNet improved dataset diversity and cross-dataset generalisation.
+- AdamW optimisation and cosine annealing provided the most consistent performance gains.
+- Regularisation and class-balancing techniques introduced trade-offs across class-level performance.
+- Temporal modelling with a CNN-GRU architecture did not outperform the static CNN, suggesting that additional sequence complexity offered limited benefit in these experiments.

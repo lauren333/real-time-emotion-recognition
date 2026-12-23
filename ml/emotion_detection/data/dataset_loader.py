@@ -208,13 +208,11 @@ test_dataset = ConcatDataset([
 #     batch_size=BATCH_SIZE,
 #     shuffle=True
 # )
-### NEWWWWWWWWW PREVIOUS ABOCE
 train_loader = DataLoader(
     train_dataset,
     batch_size=BATCH_SIZE,
     sampler=train_sampler   # replaces shuffle=True — sampler handles ordering + oversampling
 )
-### NEWWWWWWWWW
 
 
 # --- Loading Validation Dataset Batches ---

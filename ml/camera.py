@@ -25,7 +25,7 @@ facedetect_model = YOLO("/Users/laurenpalega/Documents/virtualfriend/ml/face_det
 emotion_model = EmotionCNN() 
 # Load the parameters learned during training (weights and baises)
 emotion_model.load_state_dict(  
-    torch.load("ml/emotion_detection/checkpoints/emotion_cnn_raf_affectnet_WeightedRandomSampler.pth", map_location="cpu")
+    torch.load("ml/emotion_detection/checkpoints/emotion_cnn_raf_affectnet_AdamW_cosine.pth", map_location="cpu")
 )
 
 # Put model in evaluation mode 

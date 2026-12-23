@@ -16,9 +16,9 @@ def plot_confusion_matrix(labels, predictions, title):
     """
     Plot a confusion matrix using the project's emotion classes.
     """
-    cm = confusion_matrix(labels, predictions, labels=list(range(NUM_CLASSES)))
-    disp = ConfusionMatrixDisplay(confusion_matrix=cm,display_labels=EMOTION_NAMES)
-    disp.plot(xticks_rotation=45)
+    cm = confusion_matrix(labels, predictions, labels=list(range(NUM_CLASSES)), normalize="true")
+    disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=EMOTION_NAMES)
+    disp.plot(xticks_rotation=45, values_format=".2f")
     plt.title(title)
     plt.tight_layout()
     plt.show()
