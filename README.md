@@ -57,7 +57,7 @@ A real-time facial expression classification system combining a fine-tuned YOLO1
 ## Technical implementation
 
 - **Dataset engineering:** constructed a 32,833-image dataset from RAF-DB and AffectNet, removing 107 cross-split duplicates using SHA-256 pixel hashing.
-- **Model development:** Designed and trained a four-layer CNN from scratch for seven-class facial expression classification. Fine-tuned YOLO11n through transfer learning for face detection.
+- **Model development:** Designed and trained a CNN with four convolutional layers from scratch for seven-class facial expression classification. Fine-tuned YOLO11n through transfer learning for face detection.
 - **Experimental evaluation:** Compared optimisation strategies, class balancing approaches and temporal architectures. Evaluated a CNN + GRU model on unseen actors, achieving 50.28% test accuracy.
 - **Optimisation:** AdamW with cosine annealing improved combined accuracy from 74.51% to 77.08% and macro recall from 68.7% to 72.4%.
 - **Real-time deployment:** Developed a FastAPI inference service with multi-face tracking and five-frame probability averaging.
