@@ -15,17 +15,17 @@ A real-time facial expression classification system combining a fine-tuned YOLO1
 ## Demo
 
 <p align="center">
-  <img src="docs/demo2.gif" alt="Single-user demonstration" width="500"><br>
+  <img src="docs/demo2.gif" alt="Single-user demonstration" width="650"><br>
   <em>Real-time facial expression classification</em>
 </p>
 
 <p align="center">
-  <img src="docs/demo1.gif" alt="Application interface" width="500"><br>
+  <img src="docs/demo1.gif" alt="Application interface" width="650"><br>
   <em>Application interface</em>
 </p>
 
 <p align="center">
-  <img src="docs/demo3.gif" alt="Two-user demonstration" width="500"><br>
+  <img src="docs/demo3.gif" alt="Two-user demonstration" width="650"><br>
   <em>Multi-face detection and simultaneous classification</em>
 </p>
 
