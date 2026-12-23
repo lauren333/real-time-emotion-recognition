@@ -64,6 +64,6 @@ A real-time facial expression classification system combining a fine-tuned YOLO1
 
 ### Future work
 
-Investigate inter-class confusion and live prediction bias through targeted data augmentation, class balancing and evaluation across different subjects and lighting conditions.
+Investigate inter-class confusion through targeted data augmentation, class balancing and evaluation across different subjects and lighting conditions.
 
 [Full ML documentation](docs/ml.md)
