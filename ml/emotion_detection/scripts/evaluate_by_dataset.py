@@ -82,7 +82,7 @@ def main():
 
     # --- Model ---
     model = EmotionCNN()
-    model.load_state_dict(torch.load("/Users/laurenpalega/Documents/virtualfriend/ml/emotion_detection/checkpoints/emotion_cnn_raf_affectnet_WeightedRandomSampler.pth", map_location=device))
+    model.load_state_dict(torch.load("/Users/laurenpalega/Documents/virtualfriend/ml/emotion_detection/checkpoints/emotion_cnn_raf_affectnet_80epoch.pth", map_location=device))
     model = model.to(device)
     model.eval() # Eval Mode.
 
