@@ -47,7 +47,7 @@ A real-time facial expression classification system combining a fine-tuned YOLO1
 - **Inter-class confusion:** Confusion matrix analysis identified notable overlap between Fear and Surprise (15.6% of Fear samples predicted as Surprise), Anger and Disgust (14.0%), and Sadness and Neutral (13.4%).
 
 <p align="center">
-  <img src="docs/confusion_AdamW_cosine.png" alt="Normalised confusion matrix for the AdamW cosine annealing model" width="270"><br>
+  <img src="docs/confusion_AdamW_cosine.png" alt="Normalised confusion matrix for the AdamW cosine annealing model" width="350"><br>
   <em>Normalised confusion matrix (rows: true labels; columns: predicted labels)</em>
 </p>
 
